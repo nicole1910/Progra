@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Informe del Proyecto - Batalla de Monstruos</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9fb;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background: #004aad;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+section {
+  padding: 20px;
+  margin: auto;
+  max-width: 900px;
+}
+h1, h2, h3 {
+  color: #004aad;
+}
+.code {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.screenshot {
+  border: 1px solid #ddd;
+  margin: 10px 0;
+  padding: 10px;
+  background: white;
+}
+footer {
+  background: #004aad;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Proyecto: Batalla de Monstruos</h1>
+  <h3>Informe técnico y explicación paso a paso</h3>
+</header>
+
+<section>
+<h2>Introducción</h2>
+<p>Este proyecto consiste en desarrollar un juego de consola en Java llamado <strong>"Batalla de Monstruos"</strong>, donde cuatro monstruos compiten durante tres rondas para determinar quién tiene más vida al final. El programa utiliza <strong>arreglos unidimensionales</strong> para almacenar nombres y vidas, y un <strong>arreglo bidimensional</strong> para registrar el daño de cada monstruo en cada ronda. Además, se permite al usuario controlar uno de los monstruos, eligiendo manualmente a quién atacar, y se aplican colores en consola para una mejor visualización.</p>
+</section>
+
+<section>
+<h2>Teoría y estructuras utilizadas</h2>
+<ul>
+  <li><strong>Arreglo unidimensional (<code>String[]</code>):</strong> para almacenar los nombres de los monstruos.</li>
+  <li><strong>Arreglo unidimensional (<code>int[]</code>):</strong> para registrar las vidas de cada monstruo.</li>
+  <li><strong>Arreglo bidimensional (<code>int[][]</code>):</strong> matriz de tamaño 4x3 que guarda el daño de cada monstruo en cada ronda.</li>
+</ul>
+<p><strong>Teoría aplicada:</strong> Uso de ciclos <code>for</code> para recorrer arreglos, condicionales <code>if</code> y <code>while</code> para validaciones, generación de números aleatorios con <code>Random</code>, y control de flujo para ejecutar rondas y determinar ganadores. Se implementó el concepto de <strong>no permitir atacarse a sí mismo</strong> validando índices, y se mantuvo la vida mínima en cero usando <code>Math.max</code>.</p>
+</section>
+
+<section>
+<h2>Explicación paso a paso</h2>
+<h3>1. Definición de constantes y estructuras</h3>
+<div class="screenshot">
+<pre class="code">
+private static final int MONSTRUOS = 4;
+private static final int RONDAS = 3;
+private static final int VIDA_INICIAL = 100;
+private static final int DANIO_MIN = 10;
+private static final int DANIO_MAX = 30;
+
+String[] monstruos = {"Drako", "ZombiX", "Furia", "Golem"};
+int[] vidas = {VIDA_INICIAL, VIDA_INICIAL, VIDA_INICIAL, VIDA_INICIAL};
+int[][] ataques = new int[MONSTRUOS][RONDAS];
+</pre>
+</div>
+<p>Aquí se definen las reglas del juego y los arreglos para guardar los datos de los monstruos y sus ataques.</p>
+
+<h3>2. Llenar la matriz de ataques</h3>
+<div class="screenshot">
+<pre class="code">
+for (int m = 0; m < ataques.length; m++) {
+    for (int r = 0; r < ataques[m].length; r++) {
+        ataques[m][r] = rand.nextInt((max - min) + 1) + min;
+    }
+}
+</pre>
+</div>
+<p>Se llena la matriz <code>ataques</code> con valores aleatorios entre 10 y 30.</p>
+
+<h3>3. Control humano y elección de objetivo</h3>
+<div class="screenshot">
+<pre class="code">
+printlnInfo("Objetivos disponibles:");
+for (int i = 0; i < monstruos.length; i++) {
+    if (i == a
